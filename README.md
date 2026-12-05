@@ -10,7 +10,7 @@ A zero-build, client-side portfolio website generator built with **Vanilla JavaS
 - **Live two-page specimen preview** — Updates in real time as you enter your name, bio, and portrait photo, showing the light editorial cover (`Page 1`) layered over the dark `PORTFOLIO` cover (`Page 2`).
 - **Normalized JSON payload** — Collects user inputs into a structured JSON object (`User_Title`, `User_Name`, `User_info`, `Linkedin_link`, `User_photo`), embeds uploaded images as Base64 Data URLs, escapes HTML special characters, and validates `http(s)://` LinkedIn URLs.
 - **Template compilation** — Fetches and parses `templates/template.html`, `templates/template.css`, and `templates/template.js` into ready-to-host `index.html`, `styles.css`, and `scripts.js` files while displaying `"Preparing your website..."` status feedback.
-- **Gated press-and-hold export** — Keeps the download action hidden until all three files finish generating, then reveals a 1-second press-and-hold button (pointer + `Space`/`Enter` keyboard support) that downloads `index.html`, `styles.css`, and `scripts.js` in one demand.
+- **Gated press-and-hold export with destination folder control** — Keeps the export section hidden until all three files finish generating, then lets you name the destination folder (packaging `<folder>/index.html`, `styles.css`, and `scripts.js` into `<folder>.zip` in Downloads) or optionally pick a parent directory on disk via the File System Access API (`showDirectoryPicker`, Chromium on `localhost`/`https://`) before holding for 1 second to export.
 - **Interactive shatter portfolio output** — Clicking anywhere on Page 1 of the generated site breaks the viewport into a jittered 3D triangular mesh (`Element.prototype.animate`) to reveal Page 2 underneath, while links marked with `data-no-shatter` (such as LinkedIn) open normally.
 
 ---
@@ -47,9 +47,12 @@ Then open `http://localhost:8080/` in your browser.
 3. **Click `Generate website`**:
    - Displays `"Preparing your website..."` while encoding the portrait, building the JSON config, and parsing the files in `templates/`.
    - Reveals the **JSON payload** preview, the **Prepared files** list, and the hold-to-download button.
-4. **Press and hold** the download button for **1 second** to download `index.html`, `styles.css`, and `scripts.js`.
-   - *Note:* If your browser prompts for permission to download multiple files, select **Allow**.
-5. **Open the downloaded `index.html`** in a browser (keeping `index.html`, `styles.css`, and `scripts.js` in the same folder) and click anywhere on Page 1 to trigger the shatter reveal.
+4. **Choose destination & export**:
+   - Edit **Destination folder name** (auto-suggested from your name, e.g. `ada-lovelace-portfolio`).
+   - *(Optional, Chrome/Edge on `localhost` or `https://`)* Click **Choose folder** to select a parent directory on disk and write `<folder-name>/index.html`, `styles.css`, and `scripts.js` directly into it.
+   - Otherwise (or in Firefox/Safari), export automatically bundles those three files inside `<folder-name>/` inside a single `<folder-name>.zip` download.
+   - **Press and hold** the export button for **1 second** to complete the save or download.
+5. **Open the exported `index.html`** in a browser (from the extracted `.zip` folder or chosen directory) and click anywhere on Page 1 to trigger the shatter reveal.
 
 ---
 
@@ -61,10 +64,11 @@ Then open `http://localhost:8080/` in your browser.
 ├── styles/
 │   └── main.css                # Hold-button progress fill, dropzone drag state, reduced-motion rules
 ├── WorkingPart/
-│   ├── app.js                  # Form lifecycle, specimen preview sync, status/error handling
+│   ├── app.js                  # Form lifecycle, specimen preview sync, destination & status handling
 │   ├── state.js                # Data URL photo encoding, LinkedIn normalization, JSON builder
 │   ├── templateParser.js       # Fetches /templates, escapes HTML, swaps placeholders & asset paths
-│   └── downloader.js           # 1s press-and-hold controller & staggered multi-file Blob download
+│   ├── downloader.js           # Folder picker, directory writer, .zip trigger & 1s hold controller
+│   └── zipBuilder.js           # Zero-dependency Vanilla JS PKZIP archive builder
 └── templates/
     ├── template.html           # Two-page shatter portfolio HTML template
     ├── template.css            # Page 1, Page 2, and .shatter-layer / .shatter-shard styles
