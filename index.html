@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Press — Two-Page Portfolio Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Instrument Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ["Newsreader", "Georgia", "serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="WorkingPart/app.js"></script>
+</head>
+<body class="min-h-screen bg-[#161513] font-sans text-[#efe9de] antialiased selection:bg-[#f6c23e] selection:text-[#161513]">
+  <!-- Quiet studio top bar -->
+  <header class="border-b border-[#efe9de]/[0.08]">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
+      <a
+        href="#"
+        class="text-base font-medium tracking-[-0.01em] text-[#efe9de] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/30 rounded"
+      >
+        Portfolio Press
+      </a>
+      <span class="hidden font-mono text-xs text-[#8a847a] sm:inline">
+        index.html · styles.css · scripts.js
+      </span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-8 lg:px-8 lg:py-12">
+    <!-- Editorial title block -->
+    <section class="max-w-2xl pb-8">
+      <h1 class="font-display text-[36px] font-normal leading-[1.06] tracking-[-0.025em] text-[#efe9de] sm:text-[48px]">
+        Build a two-page portfolio that shatters on click
+      </h1>
+      <p class="mt-3 text-base leading-6 text-[#aaa398]">
+        Enter your details and portrait to compile a self-contained site with <code class="font-mono text-sm text-[#efe9de]">index.html</code>, <code class="font-mono text-sm text-[#efe9de]">styles.css</code>, and <code class="font-mono text-sm text-[#efe9de]">scripts.js</code>.
+      </p>
+    </section>
+
+    <!-- Asymmetric workbench -->
+    <div class="grid items-start gap-8 lg:grid-cols-12">
+      <!-- Left: Input Form Desk -->
+      <section class="lg:col-span-6">
+        <form
+          id="builderForm"
+          class="space-y-5 rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6"
+          novalidate
+        >
+          <div class="border-b border-[#efe9de]/[0.08] pb-4">
+            <h2 class="text-base font-medium text-[#efe9de]">Portfolio details</h2>
+            <p class="mt-1 text-sm text-[#8a847a]">Fields map directly into the template placeholders</p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="userName" class="block text-sm font-medium text-[#efe9de]">
+                Full name
+              </label>
+              <input
+                id="userName"
+                name="userName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Ada Lovelace"
+                class="mt-2 h-10 w-full rounded-lg border border-[#efe9de]/[0.10] bg-[#262421] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#efe9de]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/20"
+              >
+            </div>
+
+            <div>
+              <label for="userTitle" class="block text-sm font-medium text-[#efe9de]">
+                Page title <span class="font-normal text-[#8a847a]">(optional)</span>
+              </label>
+              <input
+                id="userTitle"
+                name="userTitle"
+                type="text"
+                placeholder="Name | Portfolio"
+                class="mt-2 h-10 w-full rounded-lg border border-[#efe9de]/[0.10] bg-[#262421] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#efe9de]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/20"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="userInfo" class="block text-sm font-medium text-[#efe9de]">
+              Basic info
+            </label>
+            <textarea
+              id="userInfo"
+              name="userInfo"
+              rows="4"
+              required
+              placeholder="Write a short introduction about what you build and your background."
+              class="mt-2 w-full rounded-lg border border-[#efe9de]/[0.10] bg-[#262421] p-3 text-sm leading-5 text-[#efe9de] placeholder-[#8a847a] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#efe9de]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/20"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="linkedinLink" class="block text-sm font-medium text-[#efe9de]">
+              LinkedIn link
+            </label>
+            <input
+              id="linkedinLink"
+              name="linkedinLink"
+              type="url"
+              placeholder="https://www.linkedin.com/in/username"
+              class="mt-2 h-10 w-full rounded-lg border border-[#efe9de]/[0.10] bg-[#262421] px-3 text-sm text-[#efe9de] placeholder-[#8a847a] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:border-[#efe9de]/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/20"
+            >
+          </div>
+
+          <!-- Portrait upload -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-sm font-medium text-[#efe9de]">Portrait photo</span>
+              <span class="text-xs text-[#8a847a]">Embedded as a data URL</span>
+            </div>
+
+            <label
+              id="photoDropzone"
+              for="userPhoto"
+              class="dropzone mt-2 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-[#efe9de]/20 bg-[#12110f] px-4 py-4 transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#efe9de]/35 hover:bg-[#262421]/60 focus-within:ring-2 focus-within:ring-[#efe9de]/25"
+            >
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#efe9de]/[0.08] bg-[#1c1a18] text-[#aaa398]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-medium text-[#efe9de]">Choose an image or drop it here</span>
+                <span class="block text-xs text-[#8a847a]">Transparent PNG cutout recommended, JPG or WebP supported</span>
+              </span>
+              <input
+                id="userPhoto"
+                name="userPhoto"
+                type="file"
+                accept="image/*"
+                class="sr-only"
+              >
+            </label>
+
+            <div
+              id="photoPreviewBox"
+              class="mt-3 hidden rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] p-3"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex min-w-0 items-center gap-3">
+                  <img
+                    id="photoPreviewImg"
+                    alt="Selected portrait preview"
+                    class="h-10 w-10 rounded-md border border-[#efe9de]/[0.08] bg-[#262421] object-cover"
+                  >
+                  <span id="photoFileName" class="truncate font-mono text-xs text-[#aaa398]"></span>
+                </div>
+                <button
+                  id="clearPhotoBtn"
+                  type="button"
+                  class="shrink-0 rounded-md border border-[#efe9de]/[0.10] bg-[#262421] px-2.5 py-1 text-xs font-medium text-[#efe9de] transition-colors duration-150 hover:border-[#e5484d]/50 hover:text-[#e5484d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/30"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error banner -->
+          <div
+            id="errorBanner"
+            role="alert"
+            class="hidden rounded-lg border border-[#e5484d]/35 bg-[#e5484d]/10 px-4 py-3 text-sm text-[#efe9de]"
+          >
+            <p id="errorText"></p>
+          </div>
+
+          <!-- Primary action -->
+          <button
+            id="generateBtn"
+            type="submit"
+            class="h-11 w-full rounded-lg bg-[#efe9de] px-5 text-sm font-medium text-[#161513] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#e4ddd0] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efe9de]/40"
+          >
+            Generate website
+          </button>
+
+          <!-- Preparing status -->
+          <div
+            id="statusBanner"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-lg border border-[#efe9de]/[0.10] bg-[#262421] px-4 py-3 text-sm text-[#efe9de]"
+          >
+            <div class="flex items-center gap-3">
+              <svg class="h-4 w-4 shrink-0 animate-spin text-[#f6c23e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+              </svg>
+              <span id="statusText">Preparing your website...</span>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Live Portfolio Specimen & Export Desk -->
+      <aside class="space-y-6 lg:col-span-6">
+        <!-- Live Two-Page Specimen Preview (the bright visual moment) -->
+        <section class="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h2 class="text-base font-medium text-[#efe9de]">Live specimen</h2>
+            <span class="font-mono text-xs text-[#8a847a]">Page 1 over Page 2</span>
+          </div>
+
+          <div class="overflow-hidden rounded-lg border border-[#efe9de]/[0.10] bg-[#222426]">
+            <!-- Page 1 Miniature Sheet -->
+            <div class="relative overflow-hidden bg-[#f5f6fa] p-5 text-[#2d2e32]">
+              <!-- Ochre corner accent echoing template.html -->
+              <svg class="pointer-events-none absolute right-0 top-0 h-32 w-44 text-[#f6c23e]" viewBox="0 0 180 120" fill="currentColor" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M40 0 C48 24 34 46 58 64 C84 82 110 72 132 94 C150 112 166 106 180 86 L180 0 Z" />
+              </svg>
+
+              <div class="relative z-10 flex items-center justify-between text-xs font-medium text-[#2d2e32]">
+                <span id="specimenNavName" class="max-w-36 truncate">Your Name</span>
+                <span class="flex gap-3 text-[#2d2e32]/75">
+                  <span>About</span>
+                  <span>Projects</span>
+                  <span>Contacts</span>
+                </span>
+              </div>
+
+              <div class="relative z-10 mt-5 grid grid-cols-12 items-end gap-4">
+                <div class="col-span-7 space-y-2.5">
+                  <p class="text-xs font-medium text-[#855a00]">Student, Chitkara University</p>
+                  <p class="specimen-serif text-xl font-medium leading-6 text-[#2d2e32]">
+                    Hello, my name is <span id="specimenName">Your Name</span>
+                  </p>
+                  <p id="specimenBio" class="line-clamp-3 text-xs leading-4 text-[#5e5f64]">
+                    Short introduction about your work, craft, and background
+                  </p>
+                  <div class="flex gap-2 pt-1">
+                    <span class="rounded bg-[#f6c23e] px-2.5 py-1 text-xs font-medium text-[#2d2e32]">Projects</span>
+                    <span class="rounded border border-[#2d2e32]/70 px-2.5 py-1 text-xs font-medium text-[#2d2e32]">LinkedIn</span>
+                  </div>
+                </div>
+
+                <div class="col-span-5 flex h-28 items-end justify-center">
+                  <img
+                    id="specimenPhoto"
+                    alt="Portrait specimen preview"
+                    class="hidden h-full w-full object-contain object-bottom"
+                  >
+                  <span
+                    id="specimenPlaceholder"
+                    class="rounded border border-dashed border-[#2d2e32]/40 bg-[#f5f6fa]/80 px-2.5 py-1 font-mono text-xs text-[#2d2e32]"
+                  >
+                    photo.png
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Page 2 Dark Studio Underlay Strip -->
+            <div class="flex items-center justify-between border-t border-black/20 bg-[#222426] px-5 py-3 text-[#e8e7e4]">
+              <span class="font-mono text-xs tracking-tight text-[#e5e4e1]">PORTFOLIO</span>
+              <span id="specimenFooterName" class="truncate text-xs text-[#aaa398]">Your Name</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Build Output & Gated Hold-to-Download -->
+        <section class="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="text-base font-medium text-[#efe9de]">Build output</h2>
+            <span class="font-mono text-xs text-[#8a847a]">3 files</span>
+          </div>
+
+          <p id="outputIdleNote" class="mt-2 text-sm text-[#8a847a]">
+            Submit your details to inspect the JSON payload and unlock the hold-to-download trigger.
+          </p>
+
+          <!-- JSON & File Summary (Revealed after generation) -->
+          <div id="outputPanel" class="mt-4 hidden space-y-4">
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-xs font-medium text-[#aaa398]">JSON payload</span>
+                <span class="font-mono text-xs text-[#4cc38a]">Ready</span>
+              </div>
+              <pre
+                id="jsonPreview"
+                class="json-preview max-h-52 overflow-auto rounded-lg border border-[#efe9de]/[0.08] bg-[#12110f] p-3 font-mono text-xs leading-5 text-[#efe9de]"
+              ></pre>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-[#aaa398]">Prepared files</span>
+              <ul class="mt-2 space-y-1.5">
+                <li class="flex items-center justify-between rounded-md border border-[#efe9de]/[0.08] bg-[#12110f] px-3 py-2 text-xs">
+                  <span class="flex items-center gap-2 font-mono text-[#efe9de]">
+                    <svg class="h-4 w-4 text-[#8a847a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    index.html
+                  </span>
+                  <span class="font-mono text-[#8a847a]">from template.html</span>
+                </li>
+                <li class="flex items-center justify-between rounded-md border border-[#efe9de]/[0.08] bg-[#12110f] px-3 py-2 text-xs">
+                  <span class="flex items-center gap-2 font-mono text-[#efe9de]">
+                    <svg class="h-4 w-4 text-[#8a847a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    styles.css
+                  </span>
+                  <span class="font-mono text-[#8a847a]">from template.css</span>
+                </li>
+                <li class="flex items-center justify-between rounded-md border border-[#efe9de]/[0.08] bg-[#12110f] px-3 py-2 text-xs">
+                  <span class="flex items-center gap-2 font-mono text-[#efe9de]">
+                    <svg class="h-4 w-4 text-[#8a847a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    scripts.js
+                  </span>
+                  <span class="font-mono text-[#8a847a]">from template.js</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Download Section (Hidden until files are done) -->
+          <div id="downloadSection" class="mt-5 hidden border-t border-[#efe9de]/[0.08] pt-5">
+            <button
+              id="holdDownloadBtn"
+              type="button"
+              class="hold-btn h-12 w-full rounded-lg border border-[#f6c23e]/45 bg-[#12110f] px-5 text-sm font-medium text-[#efe9de] hover:border-[#f6c23e]/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c23e]/45"
+            >
+              <span
+                class="hold-btn__fill"
+                role="progressbar"
+                aria-label="Hold to download progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              ></span>
+              <span id="holdBtnLabel" class="hold-btn__content flex items-center justify-center gap-2 tabular-nums">
+                Hold to download index.html, styles.css, scripts.js
+              </span>
+            </button>
+            <p id="downloadHint" class="mt-2.5 text-center text-xs text-[#8a847a]">
+              Press and hold for 1 second to download index.html, styles.css, and scripts.js
+            </p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

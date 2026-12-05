@@ -1,0 +1,397 @@
+:root {
+  --yellow: #f6c23e;
+  --bg: #f5f6fa;
+  --dark: #2d2e32;
+  --grey: #7d7e83;
+  --side: 8.33%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  color: var(--dark);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stacked stage */
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   Page 2 (Revealed Portfolio)
+   =========================== */
+.page-2.portfolio {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(24px, 5.7vw, 56px);
+  color: #e8e7e4;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(ellipse at 50% 45%, #343536 0%, #252729 60%, #202224 100%);
+}
+
+.page-2 .top,
+.page-2 .bottom {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: clamp(13px, 1.7vw, 16px);
+  color: #d3d2d0;
+}
+
+.page-2 .top a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  padding: 8px 0 8px 16px;
+}
+
+.page-2 .top svg {
+  width: 94px;
+  max-width: 15vw;
+  height: auto;
+}
+
+.page-2 .portfolio-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  margin: 20px 0;
+}
+
+.page-2 .wordmark {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(56px, 22.4vw, 310px);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: #e5e4e1;
+  transform: scaleX(0.83);
+}
+
+.page-2 .portrait {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  mix-blend-mode: normal;
+}
+
+.page-2 .bottom span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 540px) {
+  .page-2.portfolio {
+    padding: 24px;
+  }
+
+  .page-2 .top,
+  .page-2 .bottom {
+    font-size: 12px;
+  }
+
+  .page-2 .top svg {
+    width: 52px;
+  }
+
+  .page-2 .portfolio-hero {
+    margin: 32px 0;
+  }
+
+  .page-2 .wordmark {
+    font-size: 22vw;
+  }
+}
+
+/* ===========================
+   Page 1 (Interactive Cover)
+   =========================== */
+.page-1 {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--dark);
+  font-family: "Nunito", sans-serif;
+  cursor: pointer;
+}
+
+.page-1.is-shattered {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-1.is-gone {
+  display: none;
+}
+
+.page-1 .hero {
+  position: relative;
+  width: 100%;
+  min-height: max(100vh, 560px);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.page-1 .blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--yellow);
+}
+
+/* Navbar */
+.page-1 .navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px var(--side);
+}
+
+.page-1 .logo {
+  font-family: "Comfortaa", sans-serif;
+  font-size: 18px;
+}
+
+.page-1 .navbar nav {
+  display: flex;
+  gap: 48px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.page-1 .navbar nav a:hover {
+  opacity: 0.6;
+}
+
+/* Intro text */
+.page-1 .intro {
+  position: relative;
+  z-index: 2;
+  margin-left: var(--side);
+  padding-top: clamp(32px, 5vw, 72px);
+  max-width: 38%;
+}
+
+.page-1 .role {
+  color: var(--yellow);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.page-1 h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4.45vw, 76px);
+  line-height: 1.2;
+  white-space: nowrap;
+  margin-bottom: 32px;
+}
+
+.page-1 .bio {
+  max-width: 470px;
+  color: var(--grey);
+  font-family: inherit;
+  font-size: clamp(16px, 1.65vw, 24px);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 32px;
+}
+
+/* Buttons */
+.page-1 .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-1 .btn {
+  min-width: 116px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.page-1 .btn:hover {
+  transform: translateY(-2px);
+}
+
+.page-1 .btn-primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.page-1 .btn-outline {
+  border-color: var(--dark);
+}
+
+/* Photo */
+.page-1 .photo {
+  position: absolute;
+  z-index: 1;
+  left: 63%;
+  top: 11%;
+  width: 34.5%;
+  height: 74%;
+}
+
+.page-1 .photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.page-1 .photo span {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 16px;
+  border: 2px dashed var(--dark);
+  border-radius: 8px;
+}
+
+.page-1 .photo:has(img) span {
+  display: none;
+}
+
+/* Tablet and mobile */
+@media (max-width: 800px) {
+  :root {
+    --side: 24px;
+  }
+
+  .page-1 .blob {
+    display: none;
+  }
+
+  .page-1 .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-1 .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-1 .navbar nav {
+    gap: 20px;
+    font-size: 16px;
+  }
+
+  .page-1 .intro {
+    max-width: none;
+    margin-right: var(--side);
+  }
+
+  .page-1 h1 {
+    font-size: clamp(30px, 9vw, 56px);
+    white-space: normal;
+  }
+
+  .page-1 .photo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 360px;
+    margin-top: 40px;
+    padding: 0 24px;
+    background: var(--yellow);
+    border-radius: 45% 55% 0 0 / 35% 45% 0 0;
+  }
+}
+
+/* ===========================
+   Shatter Transition Overlay
+   =========================== */
+.shatter-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.shatter-shard {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.shatter-shard > .page-1 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: visible;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-1 {
+    transition: opacity 0.35s ease;
+  }
+
+  .page-1.is-shattered {
+    visibility: visible;
+    opacity: 0;
+  }
+}

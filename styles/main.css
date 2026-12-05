@@ -1,0 +1,69 @@
+/* Warm Charcoal proofing-desk custom styles supporting Tailwind utilities */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  --hold-progress: 0;
+  transition:
+    background-color 150ms var(--ease-out-expo),
+    border-color 150ms var(--ease-out-expo),
+    transform 150ms var(--ease-out-expo);
+}
+
+.hold-btn__fill {
+  position: absolute;
+  inset: 0;
+  background-color: #6e4b0a;
+  border-right: 2px solid #f6c23e;
+  transform-origin: left center;
+  transform: scaleX(var(--hold-progress));
+  transition: transform 180ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.hold-btn.is-holding .hold-btn__fill {
+  transition: none;
+}
+
+.hold-btn.is-complete .hold-btn__fill {
+  transform: scaleX(1);
+  border-right-color: transparent;
+}
+
+.hold-btn__content {
+  position: relative;
+  z-index: 1;
+}
+
+.dropzone.is-dragover {
+  border-color: rgba(246, 194, 62, 0.65);
+  background-color: #262421;
+}
+
+.json-preview {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 233, 222, 0.18) transparent;
+}
+
+/* Specimen preview card matches the generated template typography */
+.specimen-serif {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-btn,
+  .hold-btn__fill {
+    transition: none;
+  }
+
+  .animate-spin {
+    animation: none;
+  }
+}
