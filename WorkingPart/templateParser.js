@@ -4,9 +4,6 @@ const TEMPLATE_PATHS = {
   js: "templates/template.js",
 };
 
-/**
- * Escapes HTML special characters so user input cannot inject markup or break attributes.
- */
 export function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -20,14 +17,9 @@ function resolvePhotoSrc(photoDataUrl) {
   if (typeof photoDataUrl === "string" && photoDataUrl.startsWith("data:image/")) {
     return photoDataUrl;
   }
-  // Falling back to photo.png lets the template's onerror handler reveal its placeholder cleanly.
   return "photo.png";
 }
 
-/**
- * Parses template.html with user JSON values and rewrites linked asset filenames
- * to styles.css and scripts.js for the exported site.
- */
 export function parseTemplateHtml(templateHtml, config) {
   const replacements = {
     "{{User_Title}}": escapeHtml(config.User_Title),
@@ -66,10 +58,6 @@ async function fetchTemplateFile(path) {
   return response.text();
 }
 
-/**
- * Loads template.html, template.css, and template.js and builds the final
- * index.html, styles.css, and scripts.js file payloads.
- */
 export async function generateWebsiteFiles(config) {
   const [templateHtml, templateCss, templateJs] = await Promise.all([
     fetchTemplateFile(TEMPLATE_PATHS.html),

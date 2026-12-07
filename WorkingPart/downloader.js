@@ -17,7 +17,6 @@ function triggerBlobDownload(filename, blob) {
   anchor.click();
   anchor.remove();
 
-  // Keep object URL alive briefly so the browser finishes reading the Blob.
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
@@ -26,9 +25,6 @@ function triggerSingleDownload({ filename, content, mimeType }) {
   triggerBlobDownload(filename, blob);
 }
 
-/**
- * Sanitizes a user-provided folder/archive name into a safe cross-platform directory name.
- */
 export function sanitizeFolderName(rawValue, fallback = "my-portfolio") {
   const cleaned = String(rawValue ?? "")
     .trim()
@@ -45,9 +41,6 @@ export function sanitizeFolderName(rawValue, fallback = "my-portfolio") {
   return RESERVED_FOLDER_NAMES.test(cleaned) ? `${cleaned}-site` : cleaned;
 }
 
-/**
- * Builds a clean default folder slug from the user's name.
- */
 export function suggestFolderName(userName) {
   const base = sanitizeFolderName(String(userName ?? "").toLowerCase(), "");
   if (!base) {
@@ -56,17 +49,10 @@ export function suggestFolderName(userName) {
   return base.endsWith("-portfolio") ? base : `${base}-portfolio`;
 }
 
-/**
- * Checks whether the current browser supports the File System Access API folder picker.
- */
 export function supportsDirectoryPicker() {
   return typeof window !== "undefined" && typeof window.showDirectoryPicker === "function";
 }
 
-/**
- * Opens the browser's native folder picker and returns a FileSystemDirectoryHandle,
- * or null when the user cancels the dialog.
- */
 export async function pickDestinationDirectory() {
   if (!supportsDirectoryPicker()) {
     throw new Error(
@@ -84,9 +70,6 @@ export async function pickDestinationDirectory() {
   }
 }
 
-/**
- * Writes generated files directly into parentDirHandle (or a created subfolder inside it).
- */
 export async function saveFilesToDirectory(parentDirHandle, subfolderName, files) {
   const safeSubfolder = subfolderName ? sanitizeFolderName(subfolderName, "") : "";
   const targetDir = safeSubfolder
@@ -107,9 +90,6 @@ export async function saveFilesToDirectory(parentDirHandle, subfolderName, files
   };
 }
 
-/**
- * Packages generated files inside <folderName>/ and downloads <folderName>.zip.
- */
 export function downloadZipArchive(folderName, files) {
   const safeFolder = sanitizeFolderName(folderName, "my-portfolio");
   const zipBlob = buildZipBlob(
@@ -122,10 +102,6 @@ export function downloadZipArchive(folderName, files) {
   return `${safeFolder}.zip`;
 }
 
-/**
- * Triggers direct browser downloads for all generated files in one demand,
- * spacing clicks slightly so browsers do not drop simultaneous downloads.
- */
 export async function downloadFilesSequentially(files, gapMs = 200) {
   for (let i = 0; i < files.length; i += 1) {
     triggerSingleDownload(files[i]);
@@ -135,10 +111,6 @@ export async function downloadFilesSequentially(files, gapMs = 200) {
   }
 }
 
-/**
- * Attaches press-and-hold interaction (pointer + Enter/Space keyboard) to a button.
- * Calls onComplete() once the hold reaches durationMs.
- */
 export function bindHoldButton(
   buttonEl,
   { durationMs = 1000, onProgress, onComplete, onCancel } = {}

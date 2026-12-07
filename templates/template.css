@@ -29,7 +29,6 @@ a {
   text-decoration: none;
 }
 
-/* Stacked stage */
 .stage {
   position: relative;
   width: 100%;
@@ -37,9 +36,6 @@ a {
   overflow-x: hidden;
 }
 
-/* ===========================
-   Page 2 (Revealed Portfolio)
-   =========================== */
 .page-2.portfolio {
   position: relative;
   z-index: 1;
@@ -144,9 +140,6 @@ a {
   }
 }
 
-/* ===========================
-   Page 1 (Interactive Cover)
-   =========================== */
 .page-1 {
   position: fixed;
   inset: 0;
@@ -184,7 +177,6 @@ a {
   fill: var(--yellow);
 }
 
-/* Navbar */
 .page-1 .navbar {
   position: relative;
   z-index: 2;
@@ -210,7 +202,6 @@ a {
   opacity: 0.6;
 }
 
-/* Intro text */
 .page-1 .intro {
   position: relative;
   z-index: 2;
@@ -245,7 +236,6 @@ a {
   margin-bottom: 32px;
 }
 
-/* Buttons */
 .page-1 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -276,7 +266,6 @@ a {
   border-color: var(--dark);
 }
 
-/* Photo */
 .page-1 .photo {
   position: absolute;
   z-index: 1;
@@ -308,7 +297,6 @@ a {
   display: none;
 }
 
-/* Tablet and mobile */
 @media (max-width: 800px) {
   :root {
     --side: 24px;
@@ -356,9 +344,6 @@ a {
   }
 }
 
-/* ===========================
-   Shatter Transition Overlay
-   =========================== */
 .shatter-layer {
   position: fixed;
   inset: 0;

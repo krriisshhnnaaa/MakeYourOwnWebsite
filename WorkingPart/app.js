@@ -51,7 +51,6 @@ function initApp() {
   const holdBtnLabel = document.getElementById("holdBtnLabel");
   const downloadHint = document.getElementById("downloadHint");
 
-  // Live portfolio specimen preview elements
   const specimenNavName = document.getElementById("specimenNavName");
   const specimenName = document.getElementById("specimenName");
   const specimenBio = document.getElementById("specimenBio");
@@ -225,7 +224,6 @@ function initApp() {
     reader.readAsDataURL(selectedPhotoFile);
   }
 
-  // Sync specimen preview and invalidate stale build when form values change.
   [nameInput, titleInput, infoInput, linkedinInput].forEach((input) => {
     input.addEventListener("input", () => {
       hideError();
@@ -275,7 +273,6 @@ function initApp() {
     updatePhotoPreview(null);
   });
 
-  // Drag-and-drop photo support
   ["dragenter", "dragover"].forEach((evt) => {
     dropzone.addEventListener(evt, (event) => {
       event.preventDefault();

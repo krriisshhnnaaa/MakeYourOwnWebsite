@@ -40,9 +40,6 @@ function toUint8Array(content) {
   return encoder.encode(String(content ?? ""));
 }
 
-/**
- * Builds an uncompressed (STORE) PKZIP archive Blob from [{ path, content }] entries.
- */
 export function buildZipBlob(entries) {
   const { dosTime, dosDate } = getDosTimestamp();
   const localParts = [];
@@ -55,13 +52,12 @@ export function buildZipBlob(entries) {
     const dataBytes = toUint8Array(entry.content);
     const checksum = crc32(dataBytes);
 
-    // Local file header (30 bytes + filename)
     const localHeader = new ArrayBuffer(30);
     const lv = new DataView(localHeader);
     lv.setUint32(0, 0x04034b50, true);
     lv.setUint16(4, 20, true);
-    lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-    lv.setUint16(8, 0, true); // STORE compression method
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
     lv.setUint16(10, dosTime, true);
     lv.setUint16(12, dosDate, true);
     lv.setUint32(14, checksum, true);
@@ -72,7 +68,6 @@ export function buildZipBlob(entries) {
 
     localParts.push(new Uint8Array(localHeader), nameBytes, dataBytes);
 
-    // Central directory header (46 bytes + filename)
     const centralHeader = new ArrayBuffer(46);
     const cv = new DataView(centralHeader);
     cv.setUint32(0, 0x02014b50, true);
@@ -102,7 +97,6 @@ export function buildZipBlob(entries) {
     centralSize += part.length;
   }
 
-  // End of central directory record (22 bytes)
   const eocd = new ArrayBuffer(22);
   const ev = new DataView(eocd);
   ev.setUint32(0, 0x06054b50, true);

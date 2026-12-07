@@ -5,9 +5,6 @@
 
   let isShattering = false;
 
-  /**
-   * Clone Page 1 cleanly without duplicate IDs so shards never collide in the DOM.
-   */
   function createCleanSnapshot(scrollTop) {
     const clone = page1.cloneNode(true);
     clone.removeAttribute("id");
@@ -23,9 +20,6 @@
     return clone;
   }
 
-  /**
-   * Build a jittered triangular mesh covering [0%, 100%] x [0%, 100%].
-   */
   function buildTriangleMesh(cols, rows) {
     const vertices = [];
     for (let r = 0; r <= rows; r += 1) {
@@ -65,9 +59,6 @@
     return triangles;
   }
 
-  /**
-   * Expand triangle vertices slightly from centroid to prevent subpixel gaps.
-   */
   function expandClipPolygon(points, cx, cy) {
     return points
       .map(([px, py]) => {
@@ -197,7 +188,6 @@
   page1.addEventListener("click", (event) => {
     if (isShattering) return;
 
-    // Allow the LinkedIn button (or any marked external link) to navigate normally.
     if (event.target.closest("[data-no-shatter]")) {
       return;
     }

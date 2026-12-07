@@ -1,7 +1,3 @@
-/**
- * Reads an image File into a Base64 Data URL string.
- * Returns an empty string when no file is provided.
- */
 export function readFileAsDataURL(file) {
   if (!file) {
     return Promise.resolve("");
@@ -19,9 +15,6 @@ export function readFileAsDataURL(file) {
   });
 }
 
-/**
- * Normalizes and validates a LinkedIn URL so only http(s) links or "#" are emitted.
- */
 export function normalizeLinkedinUrl(rawValue) {
   const trimmed = (rawValue || "").trim();
   if (!trimmed) {
@@ -46,9 +39,6 @@ export function normalizeLinkedinUrl(rawValue) {
   return parsed.toString();
 }
 
-/**
- * Collects validated user inputs into the JSON payload consumed by the template parser.
- */
 export function buildUserConfig({ name, title, info, linkedin, photoDataUrl }) {
   const cleanName = (name || "").trim();
   const cleanTitle = (title || "").trim();
@@ -71,9 +61,6 @@ export function buildUserConfig({ name, title, info, linkedin, photoDataUrl }) {
   };
 }
 
-/**
- * Formats the JSON config for UI inspection without flooding the view with raw base64 bytes.
- */
 export function formatConfigPreview(config) {
   const photo = config.User_photo || "";
   const previewPhoto =
